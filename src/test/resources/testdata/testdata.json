@@ -1,0 +1,214 @@
+{
+  "users": {
+    "valid": {
+      "email": "ali.hassan@gmail.com",
+      "password": "ShopEase@2024",
+      "firstName": "Ali",
+      "lastName": "Hassan",
+      "phone": "+92-300-1234567"
+    },
+    "premium": {
+      "email": "sara.khan@outlook.com",
+      "password": "Premium@9876",
+      "firstName": "Sara",
+      "lastName": "Khan",
+      "phone": "+92-321-9876543"
+    },
+    "guest": {
+      "email": "guest.user@tempmail.com",
+      "password": "",
+      "firstName": "Guest",
+      "lastName": "User",
+      "phone": ""
+    },
+    "invalid": {
+      "email": "notregistered@nowhere.com",
+      "password": "WrongPass123",
+      "expectedError": "Invalid email or password"
+    },
+    "newRegistration": {
+      "firstName": "Zara",
+      "lastName": "Ahmed",
+      "email": "zara.ahmed.auto@testmail.com",
+      "password": "Secure#Pass2024",
+      "phone": "+92-333-5556677",
+      "dateOfBirth": "1995-07-14"
+    }
+  },
+
+  "addresses": {
+    "karachi": {
+      "label": "Home",
+      "line1": "Flat 4B, Saima Tower",
+      "line2": "Block 7, Clifton",
+      "city": "Karachi",
+      "province": "Sindh",
+      "postalCode": "75600",
+      "country": "Pakistan",
+      "isDefault": true
+    },
+    "lahore": {
+      "label": "Office",
+      "line1": "Office 301, Arfa Tech Tower",
+      "line2": "Ferozepur Road",
+      "city": "Lahore",
+      "province": "Punjab",
+      "postalCode": "54000",
+      "country": "Pakistan",
+      "isDefault": false
+    }
+  },
+
+  "products": [
+    {
+      "id": "PROD-001",
+      "name": "Nike Air Max 270",
+      "category": "Footwear",
+      "brand": "Nike",
+      "price": 18500,
+      "currency": "PKR",
+      "sku": "NK-AM270-BLK-42",
+      "size": "42",
+      "color": "Black/White",
+      "inStock": true,
+      "rating": 4.7
+    },
+    {
+      "id": "PROD-002",
+      "name": "Samsung Galaxy S24 Ultra",
+      "category": "Electronics",
+      "brand": "Samsung",
+      "price": 349999,
+      "currency": "PKR",
+      "sku": "SM-S928B-256-TIT",
+      "color": "Titanium Gray",
+      "storage": "256GB",
+      "inStock": true,
+      "rating": 4.9
+    },
+    {
+      "id": "PROD-003",
+      "name": "Levi's 511 Slim Fit Jeans",
+      "category": "Clothing",
+      "brand": "Levi's",
+      "price": 8999,
+      "currency": "PKR",
+      "sku": "LV-511-INDIGO-32",
+      "size": "32x30",
+      "color": "Indigo",
+      "inStock": true,
+      "rating": 4.3
+    },
+    {
+      "id": "PROD-004",
+      "name": "Nestlé Pure Life Water 12-Pack",
+      "category": "Grocery",
+      "brand": "Nestlé",
+      "price": 560,
+      "currency": "PKR",
+      "sku": "NST-PL-1L-12PK",
+      "quantity": 12,
+      "inStock": true,
+      "rating": 4.1
+    },
+    {
+      "id": "PROD-005",
+      "name": "Sony WH-1000XM5 Headphones",
+      "category": "Electronics",
+      "brand": "Sony",
+      "price": 89999,
+      "currency": "PKR",
+      "sku": "SN-WH1000XM5-BLK",
+      "color": "Midnight Black",
+      "inStock": false,
+      "rating": 4.8
+    }
+  ],
+
+  "promoCodes": {
+    "valid": {
+      "code": "SAVE20",
+      "discountType": "percentage",
+      "discountValue": 20,
+      "minOrderValue": 5000,
+      "expiryDate": "2026-12-31"
+    },
+    "flat": {
+      "code": "FLAT500",
+      "discountType": "flat",
+      "discountValue": 500,
+      "minOrderValue": 3000,
+      "expiryDate": "2026-06-30"
+    },
+    "expired": {
+      "code": "OLDCODE",
+      "expectedError": "This promo code has expired"
+    },
+    "invalid": {
+      "code": "NOSUCHCODE",
+      "expectedError": "Invalid promo code"
+    }
+  },
+
+  "paymentCards": {
+    "visa": {
+      "number": "4111111111111111",
+      "holder": "Ali Hassan",
+      "expiry": "12/27",
+      "cvv": "123",
+      "type": "Visa"
+    },
+    "mastercard": {
+      "number": "5500005555555559",
+      "holder": "Sara Khan",
+      "expiry": "09/26",
+      "cvv": "456",
+      "type": "Mastercard"
+    },
+    "declined": {
+      "number": "4000000000000002",
+      "holder": "Test User",
+      "expiry": "01/26",
+      "cvv": "999",
+      "expectedError": "Your card was declined"
+    }
+  },
+
+  "searchQueries": {
+    "validKeyword": "Nike shoes",
+    "partialKeyword": "Sam",
+    "emptyKeyword": "",
+    "specialChars": "!@#$%",
+    "longString": "thisisaverylongsearchquerythatexceedsnormallengthandshouldbetrimmedorgracefullyhandled",
+    "categoryFilter": "Electronics",
+    "priceRangeMin": 1000,
+    "priceRangeMax": 50000
+  },
+
+  "orders": [
+    {
+      "orderId": "ORD-20240417-8821",
+      "status": "Delivered",
+      "deliveredOn": "2024-04-19",
+      "items": 2,
+      "total": 27499,
+      "trackingNumber": "TCS-PKR-20240417-441"
+    },
+    {
+      "orderId": "ORD-20240408-7734",
+      "status": "In Transit",
+      "estimatedDelivery": "2024-04-25",
+      "items": 1,
+      "total": 8999,
+      "trackingNumber": "LEOPARD-LP-20240408-221"
+    },
+    {
+      "orderId": "ORD-20240330-6612",
+      "status": "Cancelled",
+      "cancelledOn": "2024-03-31",
+      "cancelReason": "Customer requested",
+      "items": 3,
+      "total": 15700
+    }
+  ]
+}

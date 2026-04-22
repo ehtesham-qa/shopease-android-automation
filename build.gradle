@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.shopease'
+version = '1.0.0'
+sourceCompatibility = JavaVersion.VERSION_11
+targetCompatibility = JavaVersion.VERSION_11
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Appium Java Client
+    testImplementation 'io.appium:java-client:8.6.0'
+
+    // Selenium (bundled with Appium but explicit for clarity)
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.18.1'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.9.0'
+
+    // ExtentReports (HTML reporting)
+    testImplementation 'com.aventstack:extentreports:5.1.1'
+
+    // Jackson (JSON parsing for test data)
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+
+    // Faker (For data generation)
+    testImplementation 'net.datafaker:datafaker:2.1.0'
+
+    // Log4j2 (logging)
+    testImplementation 'org.apache.logging.log4j:log4j-core:2.22.1'
+    testImplementation 'org.apache.logging.log4j:log4j-api:2.22.1'
+
+    // AssertJ (fluent assertions)
+    testImplementation 'org.assertj:assertj-core:3.25.1'
+
+    // Owner (config management)
+    testImplementation 'org.aeonbits.owner:owner:1.0.12'
+}
+
+test {
+    useTestNG {
+        suites 'src/test/resources/config/testng.xml'
+    }
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = true
+    }
+}
+
+task runSmokeTests(type: Test) {
+    useTestNG {
+        suites 'src/test/resources/config/testng-smoke.xml'
+    }
+}
+
+task runRegressionTests(type: Test) {
+    useTestNG {
+        suites 'src/test/resources/config/testng-regression.xml'
+    }
+}

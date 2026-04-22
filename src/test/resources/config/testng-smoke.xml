@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="ShopEase Smoke Suite" parallel="false" verbose="1">
+
+    <listeners>
+        <listener class-name="com.shopease.listeners.ExtentReportListener"/>
+        <listener class-name="com.shopease.listeners.ScreenshotListener"/>
+    </listeners>
+
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.shopease.tests.auth.LoginTest"/>
+            <class name="com.shopease.tests.checkout.AddToCartTest"/>
+            <class name="com.shopease.tests.checkout.CheckoutFlowTest"/>
+            <class name="com.shopease.tests.orders.OrderHistoryTest"/>
+        </classes>
+    </test>
+
+</suite>

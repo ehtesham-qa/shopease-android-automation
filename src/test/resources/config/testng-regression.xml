@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="ShopEase Regression Suite" parallel="classes" thread-count="2" verbose="1">
+
+    <listeners>
+        <listener class-name="com.shopease.listeners.ExtentReportListener"/>
+        <listener class-name="com.shopease.listeners.RetryListener"/>
+        <listener class-name="com.shopease.listeners.ScreenshotListener"/>
+    </listeners>
+
+    <test name="Regression Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.shopease.tests.auth.LoginTest"/>
+            <class name="com.shopease.tests.auth.RegisterTest"/>
+            <class name="com.shopease.tests.auth.ForgotPasswordTest"/>
+            <class name="com.shopease.tests.checkout.AddToCartTest"/>
+            <class name="com.shopease.tests.checkout.CheckoutFlowTest"/>
+            <class name="com.shopease.tests.checkout.PromoCodeTest"/>
+            <class name="com.shopease.tests.payment.AddCardTest"/>
+            <class name="com.shopease.tests.payment.PaymentMethodsTest"/>
+            <class name="com.shopease.tests.search.SearchTest"/>
+            <class name="com.shopease.tests.orders.OrderHistoryTest"/>
+            <class name="com.shopease.tests.profile.ProfileUpdateTest"/>
+        </classes>
+    </test>
+
+</suite>
